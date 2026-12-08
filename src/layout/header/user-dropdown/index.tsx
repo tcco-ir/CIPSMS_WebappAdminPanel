@@ -12,6 +12,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown";
+import { useAuth } from "@/context/auth-context";
 import { getLanguage, languages } from "@/i18n/languages";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -35,11 +36,23 @@ export default function UserDropdown() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
+  const { user, logout } = useAuth();
   const currentLang = getLanguage(locale);
   const CurrentFlagIcon = currentLang.FlagIcon;
 
+  const displayName =
+    [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
+    user?.userName ||
+    "کاربر";
+
   const handleSelectLanguage = (id: Locale) => {
     router.replace(pathname, { locale: id });
+  };
+
+  const handleSignOut = () => {
+    logout();
+    setIsOpen(false);
+    router.push("/signin");
   };
 
   return (
@@ -54,7 +67,7 @@ export default function UserDropdown() {
           />
         </span>
 
-        <span className="me-1 block text-sm font-medium">Musharof</span>
+        <span className="me-1 block text-sm font-medium">{displayName}</span>
 
         <ChevronDownIcon
           className={cn(
@@ -67,10 +80,10 @@ export default function UserDropdown() {
       <DropdownMenuContent align="end" sideOffset={12} className="w-65 p-3">
         <div className="px-3 py-2">
           <span className="block text-sm font-medium text-gray-700 dark:text-gray-400">
-            Musharof Chowdhury
+            {displayName}
           </span>
           <span className="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
-            randomuser@pimjo.com
+            {user?.email || user?.userName || ""}
           </span>
         </div>
 
@@ -155,7 +168,7 @@ export default function UserDropdown() {
 
         <DropdownMenuItem
           variant="destructive"
-          render={<Link href="/signin" />}
+          onClick={handleSignOut}
         >
           <LogOutIcon />
           {t("signOut")}

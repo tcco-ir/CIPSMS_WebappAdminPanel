@@ -1,9 +1,9 @@
-import SignIn from "@/components/others/auth/sign-in";
-import { Metadata } from "next";
+import SignIn from "@/components/full-width-pages/auth/sign-in";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Next.js SignIn Page | TailAdmin - Next.js Dashboard Template",
-  description: "This is Next.js Signin Page TailAdmin Dashboard Template",
+  title: "ورود | باشگاه مشتریان",
+  description: "ورود به پنل مدیریت باشگاه مشتریان",
 };
 
 export default function SignInPage() {

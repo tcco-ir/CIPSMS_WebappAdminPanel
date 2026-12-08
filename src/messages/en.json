@@ -865,5 +865,19 @@
         "inProgress": "In Progress"
       }
     }
+  },
+  "auth": {
+    "signInTitle": "Sign In",
+    "signInSubtitle": "Enter your username and password to sign in.",
+    "userName": "Username",
+    "userNamePlaceholder": "Enter your username",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign In",
+    "signingIn": "Signing in...",
+    "backToDashboard": "Back to dashboard",
+    "invalidCredentials": "Invalid username or password.",
+    "userNameRequired": "Username is required.",
+    "passwordRequired": "Password is required."
   }
 }

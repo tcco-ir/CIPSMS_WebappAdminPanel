@@ -1,4 +1,4 @@
-import { UsFlagIcon } from "@/icons";
+import { FlagIcon, UsFlagIcon } from "@/icons";
 
 import type { Locale } from "./routing";
 
@@ -12,6 +12,14 @@ export interface Language {
 }
 
 export const languages: Language[] = [
+  {
+    id: "fa",
+    name: "فارسی (ایران)",
+    shortName: "فارسی",
+    dir: "rtl",
+    FlagIcon: FlagIcon,
+    badge: "RTL",
+  },
   {
     id: "en",
     name: "English",
